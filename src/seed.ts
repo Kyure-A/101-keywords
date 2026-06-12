@@ -1,0 +1,148 @@
+import { DEFAULT_CATEGORIES, TARGET_COUNT } from "./data";
+import type { DocumentData } from "./types";
+
+const SEED_GROUPS: Record<string, string[]> = {
+  belonging: [
+    "大阪人",
+    "大阪公立大学工業高等専門学校",
+    "筑波大学",
+    "図書館情報学",
+    "高専出身",
+    "関西弁",
+    "東京で暮らす",
+    "インターネット育ち",
+  ],
+  information: [
+    "Cosense",
+    "Twitter",
+    "last.fm",
+    "Annict",
+    "日記",
+    "読書メモ",
+    "自分史",
+    "リンクをつなげて考える",
+  ],
+  belief: [
+    "きのこの山",
+    "Emacs",
+    "日蓮正宗",
+    "キーバインドへのこだわり",
+    "道具を育てる",
+    "設定ファイルを信じる",
+  ],
+  computing: [
+    "Firefox",
+    "OSS",
+    "Nix",
+    "TypeScript",
+    "zsh",
+    "eshell",
+    "パソコン甲子園",
+    "高専プロコン",
+    "dotfiles",
+    "ThinkPad",
+    "agent-skills-nix",
+    "GitHub",
+    "Neovimも触った",
+    "ブラックボックスが気持ち悪い",
+    "ワークフローを自動化する",
+    "趣味から技術が生える",
+  ],
+  vrchat: [
+    "VRChat",
+    "ユギミヨ",
+    "アバター改変",
+    "Unity",
+    "C#",
+    "Blender",
+    "BOOTH",
+    "舌ピアス",
+    "V睡",
+    "バーチャル空間でものを作って売る",
+  ],
+  culture: [
+    "ぼっち・ざ・ろっく！",
+    "山田リョウ",
+    "物語シリーズ",
+    "戦場ヶ原ひたぎ",
+    "少女終末旅行",
+    "ゆるキャン△",
+    "響け！ユーフォニアム",
+    "リズと青い鳥",
+    "Steins;Gate",
+    "UNDERTALE",
+    "Minecraft",
+    "東方Project",
+    "秘封倶楽部",
+    "TRPG",
+    "クトゥルフ神話TRPG",
+    "コスプレ",
+    "ベース",
+    "同人音楽",
+    "アニメの視聴記録",
+    "映画館で観る映画",
+    "SF小説",
+    "青春小説",
+    "キャラクターから趣味が増える",
+    "好きな作品を生活に持ち込む",
+  ],
+  food: [
+    "ラーメン",
+    "家系ラーメン",
+    "天下一品",
+    "フライドポテト",
+    "カレー",
+    "たこ焼き",
+    "寿司",
+    "バナナアレルギー",
+  ],
+  drink: [
+    "コーヒー",
+    "エナジードリンク",
+    "炭酸水",
+    "コーラ",
+    "紅茶",
+    "水をよく飲む",
+  ],
+  thinking: [
+    "好奇心",
+    "新しいもの好き",
+    "生粋の逆張り気質",
+    "言語化して考える",
+    "自分の記録を発信する",
+    "散歩しながら考え込む",
+    "Transfer of Learning",
+    "あらゆる物事に少し触れてすぐ飽きる",
+    "インターネットに人生を動かされる",
+    "思いつくと眠れなくなる",
+  ],
+  traits: [
+    "眼鏡",
+    "胴長",
+    "長髪",
+    "寒さに強く暑さに弱い",
+    "ワーキングメモリを道具で補う",
+  ],
+};
+
+export const createSeedData = (): DocumentData => {
+  const keywords = DEFAULT_CATEGORIES.flatMap((category) =>
+    (SEED_GROUPS[category.id] ?? []).map((text) => ({
+      id: `seed-${category.id}-${text}`,
+      text,
+      categoryId: category.id,
+    })),
+  );
+
+  if (keywords.length !== TARGET_COUNT) {
+    throw new Error(`Seed must contain exactly ${TARGET_COUNT} keywords.`);
+  }
+
+  return {
+    title: "自分を表す101のキーワード",
+    subtitle: "101 keywords that describe me",
+    author: "PDF layout test",
+    categories: DEFAULT_CATEGORIES,
+    keywords,
+  };
+};
